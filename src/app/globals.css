@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+@layer base {
+  :root {
+    --background: 215.4 20.3% 16.9%;
+    --foreground: 210 20% 98%;
+    --card: 215.4 20.3% 20.9%;
+    --card-foreground: 210 20% 98%;
+    --popover: 215.4 20.3% 16.9%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 210 20% 98%;
+    --accent-foreground: 215.4 20.3% 25.9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;
+    --radius: 0.5rem;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+ 
+  .dark {
+    --background: 215.4 20.3% 16.9%;
+    --foreground: 210 20% 98%;
+    --card: 215.4 20.3% 20.9%;
+    --card-foreground: 210 20% 98%;
+    --popover: 215.4 20.3% 16.9%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 210 20% 98%;
+    --accent-foreground: 215.4 20.3% 25.9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), sans-serif;
+  }
+  .font-mono {
+    font-family: var(--font-roboto-mono), monospace;
+  }
+}
+
+/* Keyframes for the scrolling text animation using transform */
+@keyframes animate-scroll-text {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Starfield Background */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  pointer-events: none; /* Make sure stars don't interfere with clicks */
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.7; /* Increased opacity a bit */
+  will-change: transform;
+  animation-name: move-stars;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  background-color: var(--star-color);
+}
+
+#stars1 .star { --star-color: hsl(var(--primary-foreground)); }
+#stars2 .star { --star-color: hsl(var(--primary)); }
+#stars3 .star { --star-color: hsl(var(--secondary-foreground)); }
+
+
+@keyframes move-stars {
+  from {
+    transform: translateY(-10vh);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+
+/* Glimmering Hover Effect for Nav Links */
+.glimmer-hover {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease-in-out;
+}
+
+.glimmer-hover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, hsla(var(--primary-foreground), 0.3), transparent);
+  transition: transform 0.6s ease-in-out;
+}
+
+.glimmer-hover:hover::after {
+  transform: translateX(200%);
+}
+
+.glimmer-hover:hover {
+  color: hsl(var(--primary-foreground));
+}
+
+.nav-link-hover-gradient-border {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-link-hover-gradient-border::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-image: linear-gradient(to right, hsl(var(--accent)), hsl(var(--primary)));
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+.nav-link-hover-gradient-border:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Crypto Animation for Hero Section */
+@keyframes float-crypto {
+  0% {
+    transform: translateY(20vh) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-20vh) rotate(180deg);
+    opacity: 0.3;
+  }
+  75% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(20vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.crypto-animation-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.crypto-shape {
+  position: absolute;
+  border-radius: 1rem;
+  background-color: hsla(var(--foreground), 0.05);
+  border: 1px solid hsla(var(--foreground), 0.1);
+  animation: float-crypto 20s infinite ease-in-out;
+  will-change: transform, opacity;
+  box-shadow: 0 0 15px hsla(var(--foreground), 0.05);
+}
